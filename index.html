@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلس جامع و فشرده لندمارک‌های رادیوگرافی خارج‌دهانی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f4f6f9;
+            color: #000000;
+            padding: 10px;
+            line-height: 1.45;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .main-frame {
+            background: #ffffff;
+            border: 1.5px solid #000000;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            page-break-inside: avoid;
+        }
+
+        .section-header {
+            background-color: #0d47a1;
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 4px;
+            font-size: 0.96rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-align: right;
+            border: 1px solid #000000;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 410px);
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .full-width {
+            grid-template-columns: 1fr !important;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000000;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #000000;
+            padding: 6px 8px;
+            text-align: right;
+            vertical-align: middle;
+            font-size: 0.83rem;
+        }
+
+        th {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            font-weight: 900;
+            font-size: 0.86rem;
+        }
+
+        .row-title {
+            font-weight: 900;
+            color: #0d47a1;
+            width: 24%;
+            background-color: #fafafa;
+        }
+
+        .green-row {
+            background-color: #e8f5e9 !important;
+        }
+
+        .green-row td {
+            border: 1px solid #000000 !important;
+            color: #1b5e20;
+        }
+
+        .green-title {
+            background-color: #2e7d32 !important;
+            color: #ffffff !important;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        ul.bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul.bullet-list li {
+            position: relative;
+            padding-right: 14px;
+            margin-bottom: 4px;
+        }
+
+        ul.bullet-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        ul.bullet-list li::before {
+            content: '▪';
+            position: absolute;
+            right: 0;
+            top: -1px;
+            color: #0277bd;
+            font-size: 0.85rem;
+        }
+
+        .green-row ul.bullet-list li::before {
+            color: #2e7d32;
+        }
+
+        .highlight {
+            font-weight: 900;
+            color: #c62828;
+        }
+
+        .image-panel {
+            border: 1.5px solid #000000;
+            border-radius: 6px;
+            background-color: #f8fafc;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            align-self: stretch;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .image-panel img {
+            width: 100%;
+            height: 0;
+            min-height: 0;
+            flex: 1 1 0;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 4px;
+            border: 1px solid #000000;
+            display: block;
+            background: #f8fafc;
+        }
+
+        /* تصاویر اصلی هر نما: هم‌ارتفاع با جدول در دسکتاپ، خوانا در تبلت و موبایل */
+        .responsive-radiograph {
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .responsive-radiograph img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .image-caption {
+            margin-top: 5px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #0d47a1;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .triad-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .triad-card {
+            border: 1px solid #000000;
+            border-radius: 4px;
+            background: #ffffff;
+            padding: 4px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .triad-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            object-position: center;
+            background: #101010;
+            border: 1px solid #cfd8dc;
+            border-radius: 2px;
+            display: block;
+        }
+
+        @media (max-width: 1100px) and (min-width: 861px) {
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(280px, 34vw);
+            }
+
+            .image-caption {
+                font-size: 0.72rem;
+            }
+        }
+
+        @media (max-width: 860px) {
+            body {
+                padding: 8px;
+                font-size: 0.84rem;
+            }
+
+            .main-frame {
+                padding: 8px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-panel,
+            .responsive-radiograph {
+                width: 100%;
+                max-width: 100%;
+                margin-top: 8px;
+                height: auto;
+                min-height: 0;
+            }
+
+            .image-panel img,
+            .responsive-radiograph img {
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                max-height: min(68vh, 620px);
+                flex: none;
+                object-fit: contain;
+            }
+
+            .triad-card img {
+                height: auto;
+                min-height: 180px;
+                max-height: 360px;
+            }
+
+            .row-title {
+                width: 30%;
+            }
+
+            .triad-images {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 5px;
+                font-size: 0.80rem;
+                line-height: 1.5;
+            }
+
+            .main-frame {
+                padding: 6px;
+                margin-bottom: 10px;
+                border-radius: 6px;
+            }
+
+            .section-header {
+                padding: 7px 8px;
+                font-size: 0.90rem;
+            }
+
+            th, td {
+                padding: 5px 6px;
+                font-size: 0.77rem;
+            }
+
+            th {
+                font-size: 0.79rem;
+            }
+
+            .row-title {
+                width: 34%;
+            }
+
+            .image-caption {
+                font-size: 0.72rem;
+                line-height: 1.5;
+                padding: 0 3px;
+            }
+
+            .responsive-radiograph img {
+                max-height: 72vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- بخش اول: هندسه پرتوتابی و خطوط مبنای موقعیت‌دهی -->
+    <div class="main-frame">
+        <div class="section-header">هندسه پرتوتابی و خطوط مبنای موقعیت‌دهی</div>
+        <div class="content-grid full-width">
+            <table>
+                <tr>
+                    <td class="row-title">قوانین و خطوط مبنا</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">منطق ارزیابی</span> تغییر زاویه خط CML کنترل سوپرایمپوزیشن استخوان‌های متراکم قاعده جمجمه بر صورت</li>
+                            <li><span class="highlight">خط کانتومئاتال CML</span> اتصال مرکز مجرای گوش خارجی به کانتوس خارجی چشم</li>
+                            <li><span class="highlight">خط فرانکفورت</span> اتصال لبه فوقانی مجرای گوش به لبه تحتانی اوربیت با زاویه ۱۰ درجه نسبت به CML</li>
+                            <li><span class="highlight">PA Skull</span> خط CML عمود بر گیرنده تصویر با زاویه ۰ درجه اشعه مرکزی عمود</li>
+                            <li><span class="highlight">PA Ceph</span> خط فرانکفورت عمود بر گیرنده خط CML زاویه ۱۰ درجه با افق اشعه از پل بینی</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-title">زوایای انحراف نماها</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">Waters</span> سر ۳۷ درجه رو به بالا خط CML زاویه ۳۷ درجه با گیرنده اشعه از ماگزیلا</li>
+                            <li><span class="highlight">دهان باز در Waters</span> تصویر سینوس اسفنوئید بدون تداخل کام سخت در زیر آن</li>
+                            <li><span class="highlight">Reverse Towne</span> سر رو به پایین خط CML زاویه ۳۰ درجه اشعه از سطح اتصال کندیل‌ها</li>
+                            <li><span class="highlight">دهان باز در Towne</span> خروج ضروری سر کندیل از فوسا به زیر برجستگی آرتیکولار</li>
+                            <li><span class="highlight">SMV</span> گردن در حداکثر کشش خط CML موازی گیرنده اشعه از چانه به ورتکس</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-title">بزرگ‌نمایی و انطباق</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">قانون فیزیکی</span> ساختار نزدیک‌تر به گیرنده دارای حداقل بزرگ‌نمایی و حداکثر وضوح</li>
+                            <li><span class="highlight">انطباق میدساژیتال</span> ساختارهای خط وسط زوائد کلینوئید توربینیت تحتانی انطباق کامل</li>
+                            <li><span class="highlight">عدم انطباق لترال</span> ساختارهای دور از خط وسط زوایای مندیبل لبه تحتانی اوربیت اختلاف ابعاد</li>
+                            <li><span class="highlight">انطباق قدام PA</span> استخوان بینی و ماگزیلا مجاور فیلم کمترین بزرگ‌نمایی</li>
+                            <li><span class="highlight">ساختارهای حدّی</span> قدامی‌ترین فرونتال و ماگزیلا خلفی‌ترین شکاف Ptm تحتانی‌ترین Orbitale</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- بخش دوم: شاخص سه‌گانه ریج پتروس -->
+    <div class="main-frame">
+        <div class="section-header">شاخص سه‌گانه ریج پتروس Petrous Ridge</div>
+        <div class="content-grid full-width">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">نما</th>
+                        <th style="width: 28%;">منطق ارزیابی</th>
+                        <th style="width: 25%;">محل انطباق</th>
+                        <th style="width: 25%;">اثر تصویری</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="row-title">PA Ceph</td>
+                        <td>شاخص استاندارد خنثی بودن زاویه عمودی سر</td>
+                        <td>یک‌سوم تحتانی کاسه چشم اوربیت</td>
+                        <td>سقف اوربیت و سینوس فرونتال کاملاً آزاد و شفاف</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">Waters</td>
+                        <td>خروج توده متراکم گیجگاهی از حریم هوایی صورت</td>
+                        <td>کاملاً در زیر کف سینوس ماگزیلا</td>
+                        <td>آنتروم ماگزیلا و کف اوربیت کاملاً شفاف و عاری از پتروس</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">Reverse Towne</td>
+                        <td>ایجاد زمینه یکنواخت با شیب ۳۰ درجه رو به پایین</td>
+                        <td>سوپرایمپوز بر بخش تحتانی استخوان اکسیپیتال</td>
+                        <td>آزاد شدن کندیل از پتروس و تفکیک وضوح بالای گوش داخلی</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="triad-images">
+                <div class="triad-card">
+                    <img src="images/02-petrous-pa-ceph.jpg" title="ریج پتروس در PA Ceph" alt="ریج پتروس در PA Ceph">
+                    <div class="image-caption">در PA Ceph، ریج پتروس باید در یک‌سوم تحتانی اوربیت تصویر شود.</div>
+                </div>
+                <div class="triad-card">
+                    <img src="images/03-petrous-waters.jpg" title="ریج پتروس در نمای Waters" alt="ریج پتروس در Waters">
+                    <div class="image-caption">در Waters، ریج پتروس زیر کف سینوس ماگزیلاری قرار می‌گیرد.</div>
+                </div>
+                <div class="triad-card">
+                    <img src="images/04-petrous-reverse-towne.jpg" title="ریج پتروس در Reverse Towne" alt="ریج پتروس در Reverse Towne">
+                    <div class="image-caption">در Reverse Towne، ریج پتروس بر بخش تحتانی استخوان اکسیپیتال سوپرایمپوز می‌شود.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش سوم: نمای لترال سفالومتری -->
+    <div class="main-frame">
+        <div class="section-header">لندمارک‌های نمای لترال سفالومتری (Lateral Cephalometric)</div>
+        <div class="content-grid">
+            <table>
+                <tr>
+                    <td class="row-title">قاعده جمجمه و خلف</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">شکاف Ptm</span> ساختار رادیولوسنت اختصاصی قطره اشک وارونه مرز خلفی ماگزیلا زوائد پتریگوئید</li>
+                            <li><span class="highlight">اسفنوئید</span> زین ترکی Sella turcica زوائد کلینوئید قدامی خلفی پلانوم اسفنوئیدال ۳ سلول اسفنوئید</li>
+                            <li><span class="highlight">شیب‌راه Clivus</span> سطح شیب‌دار بین دورسوم سله و سوراخ مگنوم</li>
+                            <li><span class="highlight">مهره‌های گردنی</span> کندیل اکسیپیتال قوس قدامی خلفی اطلس C1 دندانه محور Dens axis C2</li>
+                            <li><span class="highlight">گوش و بافت نرم</span> مجرای گوش خارجی EAM ماستوئید کام نرم زبان حلق چین سالپینگو فارنژیال</li>
+                            <li><span class="highlight">همپوشانی ساژیتال</span> دیواره لترال اوربیت سوپرایمپوز بر دیواره خلفی سینوس ماگزیلا</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr class="green-row">
+                    <td class="green-title">ساختارهای صورتی</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li>سقف کاسه چشم Roof of orbit و کف کاسه چشم Floor of orbit</li>
+                            <li>لبه تحتانی کاسه چشم Orbitale و استخوان بینی Nasal bone</li>
+                            <li>نقطه Nasion و خارهای بینی قدامی و خلفی ANS و PNS</li>
+                            <li>کام سخت Hard palate و نقاط اسکلتی فکین A و B</li>
+                            <li>پوگونیون Pogonion منتون Menton گونیون Gnathion استخوان هیوئید</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <div class="image-panel responsive-radiograph">
+                <img src="images/05-lateral-ceph.jpg" title="نمای لترال سفالومتری" alt="لندمارک‌های رادیوگرافی لترال سفالومتری">
+                <div class="image-caption">نمای لترال سفالومتری برای ارزیابی قاعده جمجمه، فکین و پروفایل بافت نرم.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش چهارم: نمای پوستروانتریور سفالومتری -->
+    <div class="main-frame">
+        <div class="section-header">لندمارک‌های نمای پوستروانتریور سفالومتری (PA Ceph)</div>
+        <div class="content-grid">
+            <table>
+                <tr>
+                    <td class="row-title">اوربیت و دیواره‌ها</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">لامینا پاپیراسه</span> خط نازک کورتیکال دیواره مدیا ل اوربیت ناشی از اتموئید</li>
+                            <li><span class="highlight">خط اینومینیت</span> خط رادیواپک قوسی دیواره لترال اوربیت</li>
+                            <li><span class="highlight">شکاف اوربیتال فوقانی</span> موقعیت در راس اوربیت بال کوچک اسفنوئید</li>
+                            <li><span class="highlight">سوراخ گرد Rotundum</span> موقعیت دقیق در زیر کف اوربیت</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-title">سینوس‌ها و مفاصل</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">۳ ساختار پروضوح</span> حفره بینی کاسه چشم سینوس پیشانی</li>
+                            <li><span class="highlight">بینی و ماگزیلا</span> سپتوم توربینیت تحتانی درز Intermaxillary آنتروم ماگزیلاری</li>
+                            <li><span class="highlight">مفاصل اختصاصی</span> مفصل اطلس آکسیس مفصل اطلس با کندیل اکسیپیتال زائده کرونوئید</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <div class="image-panel responsive-radiograph">
+                <img src="images/06-pa-ceph.jpg" title="نمای PA Ceph" alt="لندمارک‌های رادیوگرافی PA Ceph">
+                <div class="image-caption">نمای PA Ceph برای بررسی تقارن صورت، حفره بینی، اربیت‌ها و سینوس فرونتال.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش پنجم: نمای ساب‌منتوورتکس -->
+    <div class="main-frame">
+        <div class="section-header">لندمارک‌های نمای ساب‌منتوورتکس (Submentovertex / SMV)</div>
+        <div class="content-grid">
+            <table>
+                <tr>
+                    <td class="row-title">قوس گونه و سوراخ‌ها</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">قوس زایگوماتیک</span> نمای اختصاصی دسته سبدی Jug-Handle وضوح کامل در تابش Underexposed</li>
+                            <li><span class="highlight">سوراخ بیضی Ovale</span> سوراخ بزرگ‌تر قدامی‌تر محل عبور شاخه مندیبولار V3</li>
+                            <li><span class="highlight">سوراخ خاری Spinosum</span> سوراخ کوچک‌تر خلفی‌تر لترال منحصراً در SMV عبور شریان مننژ میانی</li>
+                            <li><span class="highlight">سوراخ مگنوم</span> بزرگ‌ترین سوراخ قاعده جمجمه در خط وسط</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-title">سینوس، گوش و مفاصل</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">استخوانچه‌های گوش</span> چکشی سندانی رکابی درون حفره صماخ پتروس با عبور عمودی اشعه</li>
+                            <li><span class="highlight">قاعده و فضاها</span> سینوس اسفنوئید در مرکز قاعده دیواره خلفی سینوس ماگزیلا کلیووس فوسای اینفراتمپورال</li>
+                            <li><span class="highlight">مندیبل</span> محور طولی کندیل‌های مندیبل زائده کرونوئید راموس زاویه و تنه مندیبل</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <div class="image-panel responsive-radiograph">
+                <img src="images/07-smv.jpg" title="نمای ساب‌منتوورتکس SMV" alt="آناتومی رادیوگرافیک نمای SMV">
+                <div class="image-caption">نمای SMV برای ارزیابی قاعده جمجمه، قوس‌های زایگوماتیک و سوراخ‌های اووال و اسپینوزوم.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش ششم: نمای واترز -->
+    <div class="main-frame">
+        <div class="section-header">لندمارک‌های نمای واترز (Waters Projection)</div>
+        <div class="content-grid">
+            <table>
+                <tr>
+                    <td class="row-title">سینوس و عروق</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">آنتروم ماگزیلا</span> شفاف‌ترین نمای سینوس فکی بدون سوپرایمپوزیشن استخوان پتروس</li>
+                            <li><span class="highlight">شریان PSAA</span> شیار شریان آلوئولار فوقانی-خلفی در دیواره لترال سینوس ماگزیلا</li>
+                            <li><span class="highlight">سینوس اسفنوئید</span> تصویر شفاف در زیر کام سخت در وضعیت دهان باز</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-title">اوربیت، گونه و سوراخ‌ها</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">کمپلکس زایگوما</span> لبه تحتانی اوربیت تنه زایگوما درز زایگوماتیکوفرونتال قوس زایگوماتیک خط اینومینیت</li>
+                            <li><span class="highlight">سوراخ‌ها و فک</span> سوراخ گرد سوراخ بیضی سوراخ اینفرااوربیتال زائده کرونوئید در زیر قوس گونه</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <div class="image-panel responsive-radiograph">
+                <img src="images/08-waters.jpg" title="نمای Waters" alt="آناتومی رادیوگرافیک نمای واترز">
+                <div class="image-caption">نمای Waters برای ارزیابی سینوس ماگزیلاری، اربیت و کمپلکس زایگوماتیک مناسب است.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش هفتم: نمای ریورس تاون با دهان باز -->
+    <div class="main-frame">
+        <div class="section-header">لندمارک‌های نمای ریورس تاون با دهان باز (Open-Mouth Reverse Towne)</div>
+        <div class="content-grid">
+            <table>
+                <tr>
+                    <td class="row-title">مفصل و ترومای کندیل</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">مفصل TMJ</span> سر و گردن کندیل مندیبل رها شده در زیر برجستگی آرتیکولار</li>
+                            <li><span class="highlight">ترومای کندیل</span> تفکیک شکستگی‌های گردن کندیل بدون همپوشانی قاعده جمجمه</li>
+                            <li><span class="highlight">انحراف زاویه‌ای</span> محور طولی کندیل‌ها دارای انحراف به سمت داخل (مدیا ل)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-title">گوش داخلی و قاعده</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">گوش داخلی</span> مجرای گوش داخلی IAM مجاری نیم‌دایره حلزون گوش Cochlea بر زمینه اکسیپیتال</li>
+                            <li><span class="highlight">قاعده و صورت</span> سوراخ مگنوم دورسوم سله دندانه آکسیس Dens شکاف اوربیتال تحتانی کرونوئید</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <div class="image-panel responsive-radiograph">
+                <img src="images/09-reverse-towne.jpg" title="نمای Reverse Towne با دهان باز" alt="رادیوگرافی ریورس تاون با دهان باز">
+                <div class="image-caption">نمای Reverse Towne با دهان باز برای بررسی سر و گردن کندیل و شکستگی‌های آن به‌کار می‌رود.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش هشتم: نقشه‌برداری معکوس ساختارهای کلیدی بر اساس سودمندی -->
+    <div class="main-frame">
+        <div class="section-header">نقشه‌برداری معکوس ساختارهای کلیدی بر اساس سودمندی</div>
+        <div class="content-grid full-width">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 26%;">ساختار آناتومیک</th>
+                        <th style="width: 44%;">سودمندی بالا High</th>
+                        <th style="width: 30%;">فاقد کاربرد یا ضعیف</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="row-title">سینوس ماگزیلاری</td>
+                        <td>Waters و Panoramic</td>
+                        <td>فاقد کاربرد در Reverse Towne ضعیف در SMV و PA</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">سینوس فرونتال</td>
+                        <td>PA Ceph و PA Skull</td>
+                        <td>ضعیف در Lateral و SMV متوسط در Waters</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">سینوس اسفنوئید و اتموئید</td>
+                        <td>SMV و Lateral Ceph</td>
+                        <td>اتموئید فاقد کاربرد در Waters و PA Ceph</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">قوس زایگوماتیک</td>
+                        <td>SMV دسته سبدی و Waters</td>
+                        <td>فاقد کاربرد در Lateral Ceph و Reverse Towne</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">تنه استخوان زایگوما</td>
+                        <td>Waters</td>
+                        <td>متوسط در SMV و PA Ceph و Panoramic</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">استخوان‌های بینی Nasal</td>
+                        <td>Lateral Ceph</td>
+                        <td>ضعیف در PA Ceph فاقد کاربرد در سایرین</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">حفره بینی Nasal cavity</td>
+                        <td>PA Ceph و Waters و SMV</td>
+                        <td>متوسط در Lateral و Panoramic</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">اوربیت و لامینا پاپیراسه</td>
+                        <td>اوربیت در Waters و PA Ceph لامینا منحصراً در PA</td>
+                        <td>فاقد کاربرد در SMV و Reverse Towne</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">سر و گردن کندیل</td>
+                        <td>Reverse Towne و SMV و Panoramic</td>
+                        <td>فاقد کاربرد در Waters و PA Ceph و Lateral</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">تنه و شاخه راموس</td>
+                        <td>Panoramic</td>
+                        <td>فاقد کاربرد در نماهای جمجمه راموس در Waters ضعیف</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">زائده کرونوئید</td>
+                        <td>Panoramic</td>
+                        <td>ضعیف در Waters زیر قوس گونه و Reverse Towne</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">سوراخ‌های Ovale و Spinosum</td>
+                        <td>Ovale در SMV و Waters اسپینوزوم منحصراً در SMV</td>
+                        <td>اسپینوزوم در Waters دیده نمی‌شود</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">سوراخ Rotundum و Ptm</td>
+                        <td>روتاندوم در Waters و PA شکاف Ptm در Lateral و Panoramic</td>
+                        <td>Ptm قطره اشک وارونه مرز خلفی ماگزیلا</td>
+                    </tr>
+                    <tr>
+                        <td class="row-title">قدام مندیبل و ماگزیلا</td>
+                        <td>نیازمند رادیوگرافی داخل‌دهانی پری‌اپیکال اکلوژال</td>
+                        <td>فاقد کاربرد در تمامی ۵ نمای خارج‌دهانی جمجمه</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- بخش نهم: ماتریس سودمندی نسبی و تمایزات تشخیصی -->
+    <div class="main-frame">
+        <div class="section-header">ماتریس سودمندی نسبی و تمایزات تشخیصی</div>
+        <div class="content-grid full-width">
+            <table>
+                <tr>
+                    <td class="row-title">سودمندی بالا در Panoramic</td>
+                    <td>تنه مندیبل راموس کرونوئید کندیل خلف ماگزیلا سینوس ماگزیلاری</td>
+                </tr>
+                <tr>
+                    <td class="row-title">سودمندی بالا در Waters</td>
+                    <td>تنه زایگوما قوس زایگوماتیک اوربیت سینوس ماگزیلاری خلف ماگزیلا حفره بینی</td>
+                </tr>
+                <tr>
+                    <td class="row-title">سودمندی بالا در SMV</td>
+                    <td>قوس زایگوماتیک کندیل سینوس اسفنوئید اتموئید خلف ماگزیلا حفره بینی</td>
+                </tr>
+                <tr>
+                    <td class="row-title">سودمندی بالا در Lateral</td>
+                    <td>استخوان‌های بینی سینوس اسفنوئید اتموئید</td>
+                </tr>
+                <tr>
+                    <td class="row-title">سودمندی بالا در PA Ceph</td>
+                    <td>سینوس فرونتال اوربیت حفره بینی</td>
+                </tr>
+                <tr>
+                    <td class="row-title">سودمندی بالا در Reverse Towne</td>
+                    <td>سر و گردن کندیل مندیبل</td>
+                </tr>
+                <tr>
+                    <td class="row-title">ساختارهای Not Recommended</td>
+                    <td>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">قدام فکین</span> تداخل ستون فقرات ارزیابی منحصراً رادیوگرافی داخل‌دهانی</li>
+                            <li><span class="highlight">کندیل در Waters</span> سوپرایمپوزیشن شدید قاعده جمجمه فاقد کاربرد بالینی</li>
+                            <li><span class="highlight">زایگوما در Lateral</span> برهم‌نهی کامل دو طرف راست و چپ فاقد کاربرد</li>
+                            <li><span class="highlight">فرونتال در SMV</span> برهم‌نهی کامل با استخوان‌های صورت و کف جمجمه فاقد ارزش</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="row-title">افتراق زایگوما و قوس</td>
+                    <td>قوس در SMV پاتوگنومونیک دسته سبدی تنه در Waters اولویت بالا</td>
+                </tr>
+                <tr>
+                    <td class="row-title">افتراق کندیل و کرونوئید</td>
+                    <td>کندیل در Reverse Towne رتبه High در Waters رتبه Not Recommended کرونوئید در Panoramic رتبه High</td>
+                </tr>
+                <tr>
+                    <td class="row-title">انحراف زاویه‌ای کندیل</td>
+                    <td>در نمای Reverse Towne انحراف به سمت <span class="highlight">داخل مدیا ل</span> در نماهای SMV و Lateral انحراف به سمت <span class="highlight">خارج لترال</span></td>
+                </tr>
+                <tr>
+                    <td class="row-title">افتراق استخوان و حفره بینی</td>
+                    <td>استخوان بینی منحصراً در Lateral Ceph عالی حفره بینی مشترکاً در PA و Waters و SMV عالی</td>
+                </tr>
+                <tr>
+                    <td class="row-title">افتراق سوراخ بیضی و خاری</td>
+                    <td>سوراخ بیضی Ovale در SMV و Waters سوراخ خاری Spinosum منحصراً در SMV</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
